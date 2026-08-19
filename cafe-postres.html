@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sweet Brew - Postres de Café</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #fdf6f0;
+            color: #3d2c2c;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #4a2c2a 0%, #6b3a2a 50%, #8b5e3c 100%);
+            padding: 1rem 2rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: #ffd700;
+            text-decoration: none;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: #fdf6f0;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: #ffd700;
+            bottom: -5px;
+            left: 0;
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: #ffd700;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(74, 44, 42, 0.9), rgba(107, 58, 42, 0.85)),
+                        url('https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=1600') center/cover;
+            padding: 2rem;
+        }
+
+        .hero-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            color: #ffd700;
+            margin-bottom: 1rem;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.4);
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            color: #fdf6f0;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: linear-gradient(135deg, #ff6b35, #ffd700);
+            color: #3d2c2c;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+            animation: fadeInUp 1s ease-out 0.4s both;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.4);
+        }
+
+        /* Section Titles */
+        .section-title {
+            text-align: center;
+            padding: 4rem 2rem 2rem;
+        }
+
+        .section-title h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            color: #4a2c2a;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '☕';
+            position: absolute;
+            right: -40px;
+            top: -10px;
+            font-size: 1.5rem;
+        }
+
+        .section-title p {
+            color: #8b5e3c;
+            font-size: 1.1rem;
+            margin-top: 0.5rem;
+        }
+
+        /* Menu Section */
+        .menu-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Category Tabs */
+        .category-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 0.7rem 1.5rem;
+            border: 2px solid #4a2c2a;
+            background: transparent;
+            color: #4a2c2a;
+            border-radius: 25px;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .tab-btn.active,
+        .tab-btn:hover {
+            background: linear-gradient(135deg, #ff6b35, #ffd700);
+            border-color: transparent;
+            color: #fff;
+            transform: scale(1.05);
+        }
+
+        /* Menu Grid */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .menu-card {
+            background: #fff;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        .menu-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .menu-card-content {
+            padding: 1.5rem;
+        }
+
+        .menu-card h3 {
+            font-size: 1.3rem;
+            color: #4a2c2a;
+            margin-bottom: 0.5rem;
+        }
+
+        .menu-card .description {
+            color: #8b5e3c;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .menu-card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .price {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #ff6b35;
+        }
+
+        .add-btn {
+            padding: 0.5rem 1.2rem;
+            background: linear-gradient(135deg, #4a2c2a, #6b3a2a);
+            color: #ffd700;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .add-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(74, 44, 42, 0.3);
+        }
+
+        .badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .badge-new {
+            background: linear-gradient(135deg, #ff6b35, #ff8c5a);
+            color: white;
+        }
+
+        .badge-popular {
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+            color: #4a2c2a;
+        }
+
+        .badge-vegan {
+            background: linear-gradient(135deg, #4caf50, #66bb6a);
+            color: white;
+        }
+
+        /* Specials Section */
+        .specials {
+            background: linear-gradient(135deg, #4a2c2a 0%, #6b3a2a 100%);
+            padding: 4rem 2rem;
+            margin: 4rem 0;
+        }
+
+        .specials-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .specials-text h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: #ffd700;
+            margin-bottom: 1rem;
+        }
+
+        .specials-text p {
+            color: #fdf6f0;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .specials-image {
+            position: relative;
+        }
+
+        .specials-image img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .floating-badge {
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            background: linear-gradient(135deg, #ff6b35, #ffd700);
+            padding: 1.5rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.4);
+        }
+
+        .floating-badge .price-old {
+            text-decoration: line-through;
+            color: #4a2c2a;
+            font-size: 0.9rem;
+        }
+
+        .floating-badge .price-new {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #4a2c2a;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            padding: 4rem 2rem;
+            background: #fff;
+        }
+
+        .testimonials-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background: #fdf6f0;
+            padding: 2rem;
+            border-radius: 20px;
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            font-family: 'Playfair Display', serif;
+            font-size: 5rem;
+            color: #ff6b35;
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            opacity: 0.3;
+        }
+
+        .testimonial-card p {
+            color: #4a2c2a;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .testimonial-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff6b35, #ffd700);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+
+        .testimonial-author .name {
+            font-weight: 600;
+            color: #4a2c2a;
+        }
+
+        .testimonial-author .role {
+            font-size: 0.85rem;
+            color: #8b5e3c;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #2d1a1a 0%, #4a2c2a 100%);
+            color: #fdf6f0;
+            padding: 4rem 2rem 2rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+        }
+
+        .footer-section h3 {
+            font-family: 'Playfair Display', serif;
+            color: #ffd700;
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: #fdf6f0;
+            text-decoration: none;
+            line-height: 2;
+            display: block;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: #ffd700;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #ff6b35, #ffd700);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #4a2c2a;
+            font-weight: 600;
+            transition: transform 0.3s;
+        }
+
+        .social-links a:hover {
+            transform: scale(1.1);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 215, 0, 0.2);
+            color: #8b5e3c;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s, transform 0.6s;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .specials-content {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title h2 {
+                font-size: 2rem;
+            }
+        }
+
+        /* Cart */
+        .cart {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #ff6b35, #ffd700);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.4);
+            z-index: 999;
+            transition: transform 0.3s;
+            font-size: 1.5rem;
+        }
+
+        .cart:hover {
+            transform: scale(1.1);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #4a2c2a;
+            color: #ffd700;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* Toast notification */
+        .toast {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            background: #4a2c2a;
+            color: #ffd700;
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            opacity: 0;
+            transform: translateX(100px);
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="#" class="logo">Sweet Brew</a>
+            <ul class="nav-links">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#menu">Menú</a></li>
+                <li><a href="#especiales">Especiales</a></li>
+                <li><a href="#opiniones">Opiniones</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <h1>Sweet Brew</h1>
+            <p>Donde cada bocado es una experiencia de café inolvidable</p>
+            <a href="#menu" class="cta-button">Ver Menú</a>
+        </div>
+    </section>
+
+    <section id="menu">
+        <div class="section-title">
+            <h2>Nuestros Postres</h2>
+            <p>Elige tu favorito de nuestra selección artesanal</p>
+        </div>
+
+        <div class="menu-section">
+            <div class="category-tabs">
+                <button class="tab-btn active" data-category="todos">Todos</button>
+                <button class="tab-btn" data-category="tartas">Tartas</button>
+                <button class="tab-btn" data-category="pasteles">Pasteles</button>
+                <button class="tab-btn" data-category="helados">Helados</button>
+                <button class="tab-btn" data-category="especiales">Especiales</button>
+            </div>
+
+            <div class="menu-grid" id="menuGrid">
+                <!-- Tartas -->
+                <div class="menu-card fade-in" data-category="tartas">
+                    <span class="badge badge-popular">Popular</span>
+                    <img src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=400" alt="Tarta Tiramisú de Café">
+                    <div class="menu-card-content">
+                        <h3>Tiramisú de Café Espresso</h3>
+                        <p class="description">Capas de bizcocho empapado en café espresso con crema mascarpone y cacao</p>
+                        <div class="menu-card-footer">
+                            <span class="price">$12.99</span>
+                            <button class="add-btn" onclick="addToCart('Tiramisú Espresso')">Agregar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-card fade-in" data-category="tartas">
+                    <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=400" alt="Tarta Cheesecake">
+                    <div class="menu-card-content">
+                        <h3>Cheesecake de Café Helado</h3>
+                        <p class="description">Base de galleta, queso crema batido con café helado y cobertura de caramelo</p>
+                        <div class="menu-card-footer">
+                            <span class="price">$11.49</span>
+                            <button class="add-btn" onclick="addToCart('Cheesecake Helado')">Agregar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-card fade-in" data-category="tartas">
+                    <span class="badge badge-vegan">Vegano</span>
+                    <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400" alt="Tarta de Chocolate">
+                    <div class="menu-card-content">
+                        <h3>Tarta Triple Chocolate Vegana</h3>
+                        <p class="description">Chocolate negro, blanco y con leche de avena, con mousse de café y avellanas</p>
+                        <div class="menu-card-footer">
+                            <span class="price">$13.99</span>
+                            <button class="add-btn" onclick="addToCart('Triple Chocolate')">Agregar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pasteles -->
+                <div class="menu-card fade-in" data-category="pasteles">
+                    <span class="badge badge-new">Nuevo</span>
+                    <img src="https://images.unsplash.com/photo-1621303837174-89787a7d4729?w=400" alt="Brownie de Café">
+                    <div class="menu-card-content">
+                        <h3>Brownie Volcánico de Café</h3>
+                        <p class="description">Brownie intenso con centro líquido de café irlandés y nueces caramelizadas</p>
+                        <div class="menu-card-footer">
+                            <span class="price">$8.99</span>
+                            <button class="add-btn" onclick="addToCart('Brownie Volcánico')">Agregar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-card fade-in" data-category="pasteles">
+                    <img src="https://images.unsplash.com/photo-1486427944544-d2c246c4df14?w=400" alt="Muffin de Café">
+                    <div class="menu-card-content">
+                        <h3>Muffin Gourmet de Café y Nuez</h3>
+                        <p class="description">Muffin esponjoso con chips de chocolate y trozos de nuez, glaseado de café</p>
+                        <div class="menu-card-footer">
+                            <span class="price">$5.99</span>
+                            <button class="add-btn" onclick="addToCart('Muffin Café Nuez')">Agregar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-card fade-in" data-category="pasteles">
+                    <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=400" alt="Croissant de Café">
+                    <div class="menu-card-content">
+                        <h3>Croissant Relleno de Café</h3>
+                        <p class="description">Croissant hojaldrado relleno de crema de café y cobertura de azúcar glass</p>
+                        <div class="menu-card-footer">
+                            <span class="price">$6.49</span>
+                            <button class="add-btn" onclick="addToCart('Croissant Café')">Agregar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Helados -->
+                <div class="menu-card fade-in" data-category="helados">
+                    <span class="badge badge-popular">Popular</span>
+                    <img src="https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?w=400" alt="Helado de Café">
+                    <div class="menu-card-content">
+                        <h3>Gelato de Espresso Italiano</h3>
+                        <p class="description">Helado artesanal de espresso doble con virutas de chocolate negro</p>
+                        <div class="menu-card-footer">
+                            <span class="price">$7.99</span>
+                            <button class="add-btn" onclick="addToCart('Gelato Espresso')">Agregar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-card fade-in" data-category="helados">
+                    <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=400" alt="Sundae de Café">
+                    <div class="menu-card-content">
+                        <h3>Sundae Irlandés Premium</h3>
+                        <p class="description">Tres bolas de helado de café con salsa de whisky, crema y cereza</p>
+                        <div class="menu-card-footer">
+                            <span class="price">$10.99</span>
+                            <button class="add-btn" onclick="addToCart('Sundae Irlandés')">Agregar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-card fade-in" data-category="helados">
+                    <img src="https://images.unsplash.com/photo-1557142046-c704a3adf364?w=400" alt="Affogato">
+                    <div class="menu-card-content">
+                        <h3>Affogato Gourmet</h3>
+                        <p class="description">Helado de vainilla bañado en espresso caliente con canela y caramelo</p>
+                        <div class="menu-card-footer">
+                            <span class="price">$6.99</span>
+                            <button class="add-btn" onclick="addToCart('Affogato Gourmet')">Agregar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Especiales -->
+                <div class="menu-card fade-in" data-category="especiales">
+                    <span class="badge badge-new">Nuevo</span>
+                    <img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=400" alt="Crème Brûlée">
+                    <div class="menu-card-content">
+                        <h3>Crème Brûlée de Café</h3>
+                        <p class="description">Cremosa vainilla francesa infusionada con café, con costra de azúcar caramelizada</p>
+                        <div class="menu-card-footer">
+                            <span class="price">$9.99</span>
+                            <button class="add-btn" onclick="addToCart('Crème Brûlée Café')">Agregar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-card fade-in" data-category="especiales">
+                    <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=400" alt="Panna Cotta">
+                    <div class="menu-card-content">
+                        <h3>Panna Cotta de Caramelo al Café</h3>
+                        <p class="description">Sedosa panna cotta italiana con salsa de caramelo infusionado en café de colada</p>
+                        <div class="menu-card-footer">
+                            <span class="price">$8.49</span>
+                            <button class="add-btn" onclick="addToCart('Panna Cotta Café')">Agregar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-card fade-in" data-category="especiales">
+                    <span class="badge badge-vegan">Vegano</span>
+                    <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=400" alt="Mousse Vegano">
+                    <div class="menu-card-content">
+                        <h3>Mousse Vegano de Café y Coco</h3>
+                        <p class="description">Mousse ligero de leche de coco y café, endulzado con dátiles y decoration de cacao</p>
+                        <div class="menu-card-footer">
+                            <span class="price">$9.49</span>
+                            <button class="add-btn" onclick="addToCart('Mousse Vegano')">Agregar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="specials" id="especiales">
+        <div class="specials-content">
+            <div class="specials-text">
+                <h2>Oferta del Día</h2>
+                <p>Hoy te ofrecemos nuestra famosa Tarta Volcánica de Café con doble espresso, chocolate belga y un toque de vainilla de Madagascar. Una explosión de sabores que no puedes perderte.</p>
+                <p>Incluye una taza de café ilimitada durante tu visita. ¡Perfecta para compartir con quien tú quieras!</p>
+                <a href="#menu" class="cta-button">Ordenar Ahora</a>
+            </div>
+            <div class="specials-image">
+                <img src="https://images.unsplash.com/photo-1571115177098-24ec42ed204d?w=600" alt="Oferta especial">
+                <div class="floating-badge">
+                    <div class="price-old">$16.99</div>
+                    <div class="price-new">$12.99</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials" id="opiniones">
+        <div class="section-title">
+            <h2>Lo Que Dicen Nuestros Clientes</h2>
+            <p>Experiencias reales de quienes ya probaron nuestros postres</p>
+        </div>
+
+        <div class="testimonials-grid">
+            <div class="testimonial-card fade-in">
+                <p>El tiramisú de espresso es simplemente DIVINO. La combinación de café y mascarpone es perfecta. ¡Vuelvo cada semana!</p>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar">ML</div>
+                    <div>
+                        <div class="name">María López</div>
+                        <div class="role">Cliente frecuente</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-card fade-in">
+                <p>El Affogato gourmet es mi nueva adicción. El espresso sobre el helado de vainilla crea una experiencia única. ¡100% recomendado!</p>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar">CR</div>
+                    <div>
+                        <div class="name">Carlos Ramírez</div>
+                        <div class="role">Amante del café</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-card fade-in">
+                <p>Me encantó que tienen opciones veganas deliciosas. El mousse de café y coco es increíble, no pensé que pudiera ser tan cremoso.</p>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar">AP</div>
+                    <div>
+                        <div class="name">Ana Pérez</div>
+                        <div class="role">Vegana desde hace 5 años</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contacto">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Sweet Brew</h3>
+                <p>Creamos los mejores postres de café artesanales desde 2018. Cada pieza es hecha con amor y los mejores ingredientes.</p>
+                <div class="social-links">
+                    <a href="#">FB</a>
+                    <a href="#">IG</a>
+                    <a href="#">TW</a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h3>Horario</h3>
+                <p>Lunes - Viernes: 8:00 AM - 9:00 PM</p>
+                <p>Sábados: 9:00 AM - 10:00 PM</p>
+                <p>Domingos: 10:00 AM - 8:00 PM</p>
+            </div>
+
+            <div class="footer-section">
+                <h3>Contacto</h3>
+                <a href="#">📍 Calle Café 123, Ciudad</a>
+                <a href="#">📞 +52 555 123 4567</a>
+                <a href="#">✉️ hola@sweetbrew.com</a>
+            </div>
+
+            <div class="footer-section">
+                <h3>Menú</h3>
+                <a href="#menu">Tartas</a>
+                <a href="#menu">Pasteles</a>
+                <a href="#menu">Helados</a>
+                <a href="#menu">Especiales</a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Sweet Brew - Postres de Café. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <div class="cart" onclick="showCart()">
+        🛒
+        <span class="cart-count" id="cartCount">0</span>
+    </div>
+
+    <div class="toast" id="toast">¡Agregado al carrito!</div>
+
+    <script>
+        let cartItems = [];
+
+        function addToCart(item) {
+            cartItems.push(item);
+            document.getElementById('cartCount').textContent = cartItems.length;
+            showToast(`${item} agregado al carrito`);
+        }
+
+        function showCart() {
+            if (cartItems.length === 0) {
+                showToast('El carrito está vacío');
+                return;
+            }
+            showToast(`${cartItems.length} productos en el carrito`);
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2000);
+        }
+
+        // Category filter
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                const category = btn.dataset.category;
+                document.querySelectorAll('.menu-card').forEach(card => {
+                    if (category === 'todos' || card.dataset.category === category) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Scroll animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
